@@ -31,8 +31,8 @@ jobs:
           curl -fsSL -o site/OFL.txt $G/amiri/OFL.txt
           curl -fsSL -o site/OFL-ruqaa.txt $G/arefruqaa/OFL.txt
           curl -fsSL -o site/athkari.apk "https://drive.usercontent.google.com/download?id=1JaMx9ymk4Bo5kgQFBAhtK4Xid_VguFWS&export=download&confirm=t"
-          echo "6f66bce5a94891457e9fef9b1ae3c433c9056e0006ca4eb6284f46c14eae1b4c  site/athkari.apk" | sha256sum -c -
-          test "$(stat -c %s site/athkari.apk)" = 10894545
+          echo "7b710497b912a5db56a7bb4a2a03e23cb5e36e4ea21207f7500adfa64a213937  site/athkari.apk" | sha256sum -c -
+          test "$(stat -c %s site/athkari.apk)" = 10904029
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
