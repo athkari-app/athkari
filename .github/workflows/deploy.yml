@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Assemble site
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           mkdir site
@@ -30,9 +32,19 @@ jobs:
           curl -fsSL -o site/ArefRuqaa-Bold.ttf $G/arefruqaa/ArefRuqaa-Bold.ttf
           curl -fsSL -o site/OFL.txt $G/amiri/OFL.txt
           curl -fsSL -o site/OFL-ruqaa.txt $G/arefruqaa/OFL.txt
-          curl -fsSL -o site/athkari.apk "https://drive.usercontent.google.com/download?id=1JaMx9ymk4Bo5kgQFBAhtK4Xid_VguFWS&export=download&confirm=t"
-          echo "c423bed8a5f146b45144cd4d4f83ec32e9a5b110ec0677989055b1fb288ffd60  site/athkari.apk" | sha256sum -c -
-          test "$(stat -c %s site/athkari.apk)" = 10904509
+          TAG=v3.3.0
+          SHA=e7a6f60c80978ad102d37c99ed855822bf905304666a7397b6fe9f81fb54ba0e
+          SIZE=10910285
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release download "$TAG" -p athkari.apk -D site --clobber
+          else
+            curl -fsSL -o site/athkari.apk "https://drive.usercontent.google.com/download?id=1JaMx9ymk4Bo5kgQFBAhtK4Xid_VguFWS&export=download&confirm=t"
+          fi
+          echo "$SHA  site/athkari.apk" | sha256sum -c -
+          test "$(stat -c %s site/athkari.apk)" = "$SIZE"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" site/athkari.apk --title "Athkari 3.3.0" --notes "Athkari 3.3.0 APK"
+          fi
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
