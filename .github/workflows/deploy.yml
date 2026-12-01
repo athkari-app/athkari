@@ -24,7 +24,7 @@ jobs:
         run: |
           set -e
           mkdir site
-          cp index.html shot-home.webp shot-counter.webp shot-reminders.webp icon.png site/
+          cp index.html privacy.html shot-home.webp shot-counter.webp shot-reminders.webp icon.png site/
           G=https://raw.githubusercontent.com/google/fonts/main/ofl
           curl -fsSL -o site/Amiri-Regular.ttf $G/amiri/Amiri-Regular.ttf
           curl -fsSL -o site/Amiri-Bold.ttf $G/amiri/Amiri-Bold.ttf
