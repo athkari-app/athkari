@@ -24,26 +24,21 @@ jobs:
         run: |
           set -e
           mkdir site
-          cp index.html site/
-          for f in shot-home shot-home2 shot-alarm shot-hisn shot-set; do base64 -d "$f.b64" > "site/$f.webp"; done
+          cp index.html shot-home.webp shot-counter.webp shot-reminders.webp icon.png site/
           G=https://raw.githubusercontent.com/google/fonts/main/ofl
           curl -fsSL -o site/Amiri-Regular.ttf $G/amiri/Amiri-Regular.ttf
           curl -fsSL -o site/Amiri-Bold.ttf $G/amiri/Amiri-Bold.ttf
           curl -fsSL -o site/ArefRuqaa-Bold.ttf $G/arefruqaa/ArefRuqaa-Bold.ttf
           curl -fsSL -o site/OFL.txt $G/amiri/OFL.txt
           curl -fsSL -o site/OFL-ruqaa.txt $G/arefruqaa/OFL.txt
-          TAG=v3.3.1
-          SHA=984e79d652d8353343ac45c169a3730c3144039d1b83e5158c70519fac6522c0
-          SIZE=10910173
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release download "$TAG" -p athkari.apk -D site --clobber
-          else
-            curl -fsSL -o site/athkari.apk "https://drive.usercontent.google.com/download?id=1JaMx9ymk4Bo5kgQFBAhtK4Xid_VguFWS&export=download&confirm=t"
-          fi
-          echo "$SHA  site/athkari.apk" | sha256sum -c -
-          test "$(stat -c %s site/athkari.apk)" = "$SIZE"
+          TAG=v1.0.2
+          SHA=3389e2e13dc5e15e22cc4c71f8d15268fe9fc7384c8e97f848b0b4b1bec9ec8e
+          SIZE=10883593
+          cp darb-1.0.2.apk site/darb.apk
+          echo "$SHA  site/darb.apk" | sha256sum -c -
+          test "$(stat -c %s site/darb.apk)" = "$SIZE"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" site/athkari.apk --title "Athkari 3.3.1" --notes "Athkari 3.3.1 APK"
+            gh release create "$TAG" site/darb.apk --title "Darb Al-Dhakireen 1.0.2" --notes "Darb Al-Dhakireen 1.0.2 APK"
           fi
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
