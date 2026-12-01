@@ -31,14 +31,14 @@ jobs:
           curl -fsSL -o site/ArefRuqaa-Bold.ttf $G/arefruqaa/ArefRuqaa-Bold.ttf
           curl -fsSL -o site/OFL.txt $G/amiri/OFL.txt
           curl -fsSL -o site/OFL-ruqaa.txt $G/arefruqaa/OFL.txt
-          TAG=v1.0.2
-          SHA=3389e2e13dc5e15e22cc4c71f8d15268fe9fc7384c8e97f848b0b4b1bec9ec8e
-          SIZE=10883593
-          cp darb-1.0.2.apk site/darb.apk
+          TAG=v1.0.3
+          SHA=4f98a58688ea4f91b5d7431a1bb67f11de157c6ff478a51d547092b169807fbd
+          SIZE=10884709
+          cp darb-1.0.3.apk site/darb.apk
           echo "$SHA  site/darb.apk" | sha256sum -c -
           test "$(stat -c %s site/darb.apk)" = "$SIZE"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" site/darb.apk --title "Darb Al-Dhakireen 1.0.2" --notes "Darb Al-Dhakireen 1.0.2 APK"
+            gh release create "$TAG" site/darb.apk --title "Darb Al-Dhakireen 1.0.3" --notes "Darb Al-Dhakireen 1.0.3 APK - Nile Night direction B theme (dark/light with system-follow toggle)"
           fi
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
